@@ -1,0 +1,7 @@
+{
+  "name": "my-agent",
+  "run": ["/usr/local/bin/my-agent", "--from-stdin"],
+  "onHold": ["/usr/local/bin/my-agent", "--pause"],
+  "onResume": ["/usr/local/bin/my-agent", "--resume"],
+  "onKill": ["/usr/bin/pkill", "-9", "-x", "my-agent"]
+}

@@ -1,0 +1,1 @@
+{ "name": "AURA 记忆", "short_name": "AURA", "start_url": "./index.html", "display": "standalone", "background_color": "#d3d0c9", "theme_color": "#d3d0c9", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] }

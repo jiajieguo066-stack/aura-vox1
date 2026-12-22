@@ -31,7 +31,7 @@ export interface Analyzer {
 const DECISION = /(决定|定了|确定(?:下来|了|用|为)|就这么(?:定|办)|达成一致|拍板|结论是|同意|\bdecided\b|\bagreed\b|\bwe(?:'ll| will) go with\b)/i;
 const ACTION = /(负责|跟进|我来|你来|需要(?:在|把|去|完成|提交|准备)|请你|麻烦你|记得|务必|之前(?:给|完成|交|发|搞定)|前(?:给|完成|交|发|搞定|出)|待办|\baction item\b|\btodo\b|\bwill (?:send|do|finish|prepare|follow)\b|\bneeds? to\b|\bplease\b)/i;
 const QUESTION = /([？?]$|吗[。.]?$|呢[。.]?$)/;
-const FILLER = /^(嗯+|啊+|呃+|哦+|好的?|对+|是的?|行|那个|就是|okay|ok|yeah|yes|um+|uh+)[，,。.!！\s]*/i;
+const FILLER = /^(嗯+|啊+|呃+|哦+|好的?|对+|是的?|行|那个|那就|那么|就是|okay|ok|yeah|yes|um+|uh+)[，,。.!！\s]*/i;
 const STOP = new Set(
   '我们 你们 他们 这个 那个 一个 一下 就是 然后 因为 所以 如果 但是 可以 需要 没有 什么 怎么 现在 已经 还是 或者 以及 进行 的话 大家 时候 应该 可能 觉得 知道 这样 那么 而且 不是 自己 其实 问题 之前 之后 负责 今天 明天 下周 本周 the and for that this with you are was have will from they our not but can what about just'.split(' '),
 );

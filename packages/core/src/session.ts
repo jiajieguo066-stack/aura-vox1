@@ -3,7 +3,8 @@ import { assess, type Tier } from './risk.ts';
 import { ASSUMED } from './spec.ts';
 
 export type SessionState = 'idle' | 'planning' | 'running' | 'confirm' | 'held' | 'killed';
-export type StepStatus = 'pending' | 'running' | 'done' | 'failed' | 'cancelled';
+/** `aborted` was stopped part-way and may have had effects; `cancelled` never started. */
+export type StepStatus = 'pending' | 'running' | 'done' | 'failed' | 'aborted' | 'cancelled';
 export type HoldReason = 'press' | 'link-lost' | 'hud';
 
 export interface StepView {
@@ -187,7 +188,12 @@ export class AgentSession {
     this.abort?.abort(new Error('killed'));
     this.abort = null;
     this.o.agent.kill?.();
-    for (const s of this.steps) if (s.status === 'pending' || s.status === 'running') s.status = 'cancelled';
+    for (const s of this.steps) {
+      if (s.status === 'running') {
+        s.status = 'aborted';
+        this.o.audit('aborted', s.title);
+      } else if (s.status === 'pending') s.status = 'cancelled';
+    }
     this.killed = true;
     this.killedAt = this.o.now();
     this.phase = 'idle';

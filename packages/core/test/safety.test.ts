@@ -30,7 +30,7 @@ test('double press kills; late results of the dead plan change nothing', async (
   assert.ok(r.agent.calls.includes('kill'));
   finishStale();
   await r.run(500);
-  assert.deepEqual(r.state().session.steps.map((s) => s.status), ['cancelled', 'cancelled']);
+  assert.deepEqual(r.state().session.steps.map((s) => s.status), ['aborted', 'cancelled'], 'a half-done step is not reported as untouched');
   assert.equal(r.agent.calls.filter((c) => c.startsWith('run')).length, 1);
 });
 
@@ -160,6 +160,17 @@ test('double press is still recognised after an hour of clock drift', async () =
     await r.press(70);
     assert.equal(r.state().session.state, 'killed', `skew ${skewPpm}`);
   }
+});
+
+test('in command mode a double press reaches an agent the hub did not start', async () => {
+  const r = rig();
+  await r.run(100);
+  r.hub.command({ type: 'mode', mode: 'command' });
+  await r.press();
+  await r.run(120);
+  await r.press();
+  assert.deepEqual(r.agent.calls, ['kill']);
+  assert.equal(r.state().session.state, 'killed');
 });
 
 test('mode cannot change while a plan is active', async () => {

@@ -9,6 +9,7 @@
   "workspaces": ["packages/*", "apps/*"],
   "scripts": {
     "build": "npm run build -w @aura/web",
+    "build:single": "npm run build:single -w @aura/web",
     "start": "node apps/bridge/src/main.ts",
     "demo": "npm run build && node apps/bridge/src/main.ts --demo",
     "dev:web": "npm run dev -w @aura/web",
