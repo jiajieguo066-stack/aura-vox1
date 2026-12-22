@@ -22,7 +22,7 @@ export function Hud({ client }: { client: AuraClient }) {
   return (
     <section className={`hud ${h.tone}`} aria-label="桌面 HUD">
       <header>
-        <h2 role="status">{h.word}</h2>
+        <h2 aria-live="polite">{h.word}</h2>
         {s && <span>{MODE_WORD[s.mode]}</span>}
       </header>
       <p className="key">{h.key}</p>

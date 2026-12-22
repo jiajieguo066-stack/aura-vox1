@@ -34,7 +34,7 @@ textarea { resize: vertical; }
 .hud { display: grid; gap: 14px; padding: 20px; background: var(--paper); border-radius: 18px; }
 .hud header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .hud h2 { font-size: 30px; line-height: 1.15; font-weight: 700; }
-.hud header span, .hud .key, .hud .voice, .hud details { color: var(--soft); }
+.hud header > span, .hud .key, .hud .voice, .hud details { color: var(--soft); }
 .hud .key { margin-top: -8px; }
 .hud.live h2 { color: var(--live); }
 .hud.hold h2, .hud.ask h2 { color: var(--hold); }
